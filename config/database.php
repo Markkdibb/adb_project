@@ -1,23 +1,23 @@
+    <?php
 
-<?php
+    $host = getenv("MYSQLHOST");
+    $dbname = getenv("MYSQLDATABASE");
+    $username = getenv("MYSQLUSER");
+    $password = getenv("MYSQLPASSWORD");
+    $port = getenv("MYSQLPORT");
 
-$host = "mysql.railway.internal";
-$dbname = "railway";
-$username = "root";
-$password = "pjmYLSHKuCIVwnpQGLlnuFrJACTNTrEb";
+    try {
+        $pdo = new PDO(
+            "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
+            $username,
+            $password
+        );
 
-try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password
-    );
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
-} catch (PDOException $e) {
-    die("Database connection failed: " . $e->getMessage());
-}
-
-?>
+    } catch (PDOException $e) {
+        error_log($e->getMessage());
+        die("Database connection failed.");
+    }
+    ?>
