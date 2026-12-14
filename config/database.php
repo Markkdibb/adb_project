@@ -1,10 +1,10 @@
 
 <?php
 
-$host = "localhost";
-$dbname = "solid_waste_db";
+$host = "mysql.railway.internal";
+$dbname = "railway";
 $username = "root";
-$password = "";
+$password = "pjmYLSHKuCIVwnpQGLlnuFrJACTNTrEb";
 
 try {
     $pdo = new PDO(
